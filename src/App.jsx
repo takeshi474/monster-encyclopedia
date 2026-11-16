@@ -85,14 +85,70 @@ const partLabels = Object.fromEntries(
 )
 
 const partOrder = [
-  'head',
-  'neck',
-  'right-wing',
-  'left-wing',
-  'right-leg',
-  'left-leg',
-  'torso',
-  'tail',
+  'head',                           // 頭
+  'head-wear',                      // 頭（白纏晶）
+  'head-hide',                      // 頭（黒い時）
+  'umbrella-membrane',              // 傘膜
+  'antenna',                        // 触角
+  'mouth',                          // 口（弱点）※APIキー要確認
+  'tongue',                         // 舌
+  'nose',                           // 鼻
+  'neck',                           // 首
+  'torso',                          // 胴
+  'abdomen',                        // 腹部
+  'back',                           // 背中
+  'dorsal-fin',                     // 背ビレ
+  'back-unit',                      // 背中ユニット
+  'petal',                          // 花弁状部
+  'tentacle',                       // 触腕
+  'right-arm',                      // 右腕 ※APIキー要確認
+  'left-arm',                       // 左腕 ※APIキー要確認
+  'right-arm-1',                    // 右第1腕
+  'right-arm-2',                    // 右第2腕
+  'right-arm-3',                    // 右第3腕
+  'left-arm-1',                     // 左第1腕
+  'left-arm-2',                     // 左第2腕
+  'left-arm-3',                     // 左第3腕
+  'right-wing',                     // 右翼
+  'left-wing',                      // 左翼
+  'right-wing-arm',                 // 右翼腕
+  'left-wing-arm',                  // 左翼腕
+  'right-wing-arm-hide',            // 右翼腕（hide）
+  'left-wing-arm-hide',             // 左翼腕（hide）
+  'right-wing-arm-wear',            // 右翼腕（白纏晶）
+  'left-wing-arm-wear',             // 左翼腕（白纏晶）
+  'right-chain-blade',              // 右鎖翼刃
+  'left-chain-blade',               // 左鎖翼刃
+  'right-wing-leg',                 // 右翼脚
+  'left-wing-leg',                  // 左翼脚
+  'right-wing-claw',                // 翼爪（右）※APIキー要確認
+  'left-wing-claw',                 // 翼爪（左）※APIキー要確認
+  'right-claw',                     // 右爪
+  'left-claw',                      // 左爪
+  'right-leg',                      // 右脚
+  'left-leg',                       // 左脚
+  'right-front-leg',                // 右前脚
+  'left-front-leg',                 // 左前脚
+  'right-hind-leg',                 // 右後脚
+  'left-hind-leg',                  // 左後脚
+  'hide',                           // 外套膜・毒トゲ・未分類
+  'tail',                           // 尻尾
+  'tail-charged',                   // 尻尾（帯電中）※APIキー要確認
+  'tail-tip',                       // 尻尾先端
+  'tail-hair',                      // 尾毛
+  'water-membrane-right-head',      // 水膜（右頭部）
+  'water-membrane-left-head',       // 水膜（左頭部）
+  'water-membrane-right-front-leg', // 水膜（右前脚）
+  'water-membrane-left-front-leg',  // 水膜（左前脚）
+  'water-membrane-right-torso',     // 水膜（右胴）
+  'water-membrane-left-torso',      // 水膜（左胴）
+  'water-membrane-tail',            // 水膜（尻尾）
+  'water-membrane-tail-right',      // 水膜（尻尾右部）
+  'water-membrane-tail-left',       // 水膜（尻尾左部）
+  'large-frozen-shell-exposed',     // 大凍成殻（露出後）
+  'frozen-shell-waist',             // 凍成殻（腰部）
+  'large-frozen-shell-covered',     // 大凍成殻（露出前）
+
 ]
 
 const monsterPartLabels = {
@@ -184,12 +240,19 @@ function App() {
 
       const data = await response.json()
 
+        // console.log(
+        //   'ゾ・シアの全部位:',
+        //   data.parts.map((part) => ({
+        //     key: part.part,
+        //     label: partLabels[part.part] ?? part.part,
+        //     multipliers: part.multipliers,
+        //   }))
+        // )
         console.log(
-          'ゾ・シアの全部位:',
+          '順番の照合:',
           data.parts.map((part) => ({
             key: part.part,
-            label: partLabels[part.part] ?? part.part,
-            multipliers: part.multipliers,
+            orderIndex: partOrder.indexOf(part.part),
           }))
         )
 
@@ -308,10 +371,13 @@ function App() {
                     const aIndex = partOrder.indexOf(a.part)
                     const bIndex = partOrder.indexOf(b.part)
 
-                    return (aIndex === -1 ? Infinity : aIndex) -
-                          (bIndex === -1 ? Infinity : bIndex)
+                    const aOrder = aIndex === -1 ? Infinity : aIndex
+                    const bOrder = bIndex === -1 ? Infinity : bIndex
+
+                    return aOrder - bOrder
                   })
                   .map((part, index) => {
+                    console.log(index, part.part)
                   const values = part.multipliers ?? {}
                   const sameParts = (selectedMonster.parts ?? []).filter(
                     (p) => p.part === part.part
