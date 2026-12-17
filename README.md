@@ -1,17 +1,65 @@
-# React + Vite
+# モンハンワイルズ図鑑
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+『モンスターハンターワイルズ』の大型モンスターの肉質・弱点を確認できる、非公式のファンサイトです。
 
-Currently, two official plugins are available:
+**公開サイト:** https://takeshi474.github.io/monster-encyclopedia/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## できること
 
-## React Compiler
+- 大型モンスター34体の一覧表示（五十音順）
+- モンスター名・別名での検索（件数表示、該当なし表示つき）
+- モンスターごとの部位別肉質表（斬・打・弾・火・水・雷・氷・龍）
+- 肉質表の列見出しクリックによる並び替え（降順⇄昇順、「部位」で元の順に戻る）
+- 弱点・有効な効果（状態異常、その他の効果）の表示
+- スマホ・タブレット・PCに対応したレスポンシブ表示（横2件／3件／4件）
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## データの扱いについて
 
-## Expanding the ESLint configuration
+モンスターデータは [mhdb](https://wilds.mhdb.io/) のAPIから取得しています。
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-# monster-encyclopedia
+データには、部位名が特定できない行（`hide`）が含まれることがあります。このサイトでは、正確さのため次の方針で扱っています。
+
+- 部位や条件が特定できない行は、推測で名前を付けずに表示から除外する
+  - 例：ラギアクルスの未命名8行は、既知8部位の別セット（主に弾の数値のみ異なる）で、条件の記載がないため除外
+- 同一数値の行が複数ある場合は、集約したことが分かる注記付きで1行にまとめる
+  - 例：ゴグマジオスの同一数値6行を「体表（同一数値の6行を集約）」として表示（「体表」は表示上の便宜ラベルで、部位を特定した名前ではない）
+
+「分からないものを、分からないまま通常の部位のように出さない」ことを大事にしています。
+
+## 技術構成
+
+- React 19 / Vite
+- データ取得：mhdb API（`https://wilds.mhdb.io/ja/monsters`）
+- ホスティング：GitHub Pages（`main` への push で GitHub Actions が自動デプロイ）
+
+### コンポーネント構成
+
+| ファイル | 役割 |
+| --- | --- |
+| `src/App.jsx` | データ取得、検索、一覧と詳細の切り替え |
+| `src/components/MonsterCard.jsx` | 一覧のモンスターカード |
+| `src/components/MonsterDetail.jsx` | 詳細モーダルの構成（見出し＋肉質表＋弱点） |
+| `src/components/PartsTable.jsx` | 肉質表と並び替えの状態管理 |
+| `src/components/WeaknessSection.jsx` | 弱点・有効な効果の表示 |
+| `src/data/monsterDisplay.js` | アイコン・別名の対応表 |
+| `src/data/partDisplay.js` | 部位の順番・ラベル・弱点カテゴリなどの定数 |
+
+検索結果や並び替え結果は、元のデータを書き換えずに派生データとして計算しています。
+
+## ローカルでの実行
+
+```bash
+npm install
+npm run dev
+```
+
+ビルドとlint：
+
+```bash
+npm run build
+npm run lint
+```
+
+## 注意
+
+本サイトは非公式のファンサイトであり、株式会社カプコンとは関係ありません。掲載データの正確性は保証しません。
