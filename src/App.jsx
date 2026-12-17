@@ -164,6 +164,11 @@ const monsterPartLabels = {
   'ゾ・シア': {
     'head-hide': ['頭（黒い時）'],
   },
+  // ゴグマジオスの hide は同一数値の6行のため1行に集約する。
+  // 「体表」は部位を特定した名前ではなく、表示上の便宜ラベル。
+  'ゴグマジオス': {
+    hide: ['体表（同一数値の6行を集約）'],
+  },
 }
 
 const weaknessCategories = [
@@ -360,11 +365,20 @@ function App() {
                       'アジャラカン',
                       'リオレウス',
                       'セルレギオス',
+                      // ラギアクルスの hide 8行は既知の8部位のもう1セットのため除外する
+                      'ラギアクルス',
                     ]
 
-                    return !(
+                    const isDuplicateGogmaziosHide =
+                      selectedMonster.name === 'ゴグマジオス' &&
                       part.part === 'hide' &&
-                      removeHideMonsters.includes(selectedMonster.name)
+                      selectedMonster.parts.find((p) => p.part === 'hide') !== part
+
+                    return (
+                      !(
+                        part.part === 'hide' &&
+                        removeHideMonsters.includes(selectedMonster.name)
+                      ) && !isDuplicateGogmaziosHide
                     )
                   })
                   .sort((a, b) => {
