@@ -285,7 +285,7 @@ function App() {
       <section key={monster.id} className="monster-card">
         {monsterIcons[monster.name] && (
           <img
-            src={`/images/monsters/${monsterIcons[monster.name]}`}
+            src={`${import.meta.env.BASE_URL}images/monsters/${monsterIcons[monster.name]}`}
             alt={monster.name}
             className="monster-image"
           />
@@ -322,7 +322,7 @@ function App() {
 
         {monsterIcons[selectedMonster.name] && (
           <img
-            src={`/images/monsters/${monsterIcons[selectedMonster.name]}`}
+            src={`${import.meta.env.BASE_URL}images/monsters/${monsterIcons[selectedMonster.name]}`}
             alt={selectedMonster.name}
             className="monster-image"
           />
