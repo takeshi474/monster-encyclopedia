@@ -2,7 +2,14 @@ import { useEffect, useMemo, useState } from 'react'
 import './App.css'
 import MonsterCard from './components/MonsterCard'
 import MonsterDetail from './components/MonsterDetail'
-import { monsterIcons, monsterTitles } from './data/monsterDisplay'
+import {
+  monsterIcons,
+  monsterReadings,
+  monsterTitles,
+} from './data/monsterDisplay'
+
+// 日本語の五十音順で比べるための比較器
+const nameCollator = new Intl.Collator('ja')
 
 function App() {
   const [monsters, setMonsters] = useState([])
@@ -44,12 +51,21 @@ function App() {
   // 絞り込んだ結果は state に持たず、元のデータから毎回作る
   const filteredMonsters = useMemo(() => {
     const keyword = searchText.trim()
-    if (!keyword) return monsters
 
-    return monsters.filter((monster) => {
-      const title = monsterTitles[monster.name] ?? ''
-      return monster.name.includes(keyword) || title.includes(keyword)
-    })
+    const filtered = keyword
+      ? monsters.filter((monster) => {
+          const title = monsterTitles[monster.name] ?? ''
+          return monster.name.includes(keyword) || title.includes(keyword)
+        })
+      : monsters
+
+    // 五十音順に並べる。元の配列を壊さないようコピーしてから sort する
+    return [...filtered].sort((a, b) =>
+      nameCollator.compare(
+        monsterReadings[a.name] ?? a.name,
+        monsterReadings[b.name] ?? b.name
+      )
+    )
   }, [monsters, searchText])
 
   // モンスターの詳細を取得する
@@ -81,19 +97,23 @@ function App() {
 
   return (
     <main>
-      <h1>モンハンワイルズ図鑑</h1>
-      <p>モンスターをクリックして詳細を確認！</p>
+      <header className="site-header">
+        <div className="site-title">
+          <h1>モンハンワイルズ図鑑</h1>
+          <p className="site-subtitle">モンスターをクリックして詳細を確認！</p>
+        </div>
 
-      <div className="search-box">
-        <input
-          type="search"
-          value={searchText}
-          onChange={(event) => setSearchText(event.target.value)}
-          placeholder="モンスター名・別名で検索"
-          aria-label="モンスターを検索"
-        />
-        <span className="search-count">{filteredMonsters.length}件</span>
-      </div>
+        <div className="search-box">
+          <input
+            type="search"
+            value={searchText}
+            onChange={(event) => setSearchText(event.target.value)}
+            placeholder="モンスター名・別名で検索"
+            aria-label="モンスターを検索"
+          />
+          <span className="search-count">{filteredMonsters.length}件</span>
+        </div>
+      </header>
 
       {detailLoading && <p>詳細データを読み込み中...</p>}
 
