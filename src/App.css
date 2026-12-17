@@ -190,3 +190,58 @@ h1 {
   font-weight: bold;
   background: #fff0ee;
 } 
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.search-box input {
+  flex: 1;
+  max-width: 420px;
+  padding: 10px 14px;
+  border: 1px solid #c9d4c2;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #263c2d;
+  font-size: 15px;
+}
+
+.search-box input:focus {
+  outline: 2px solid #d8a44d;
+  outline-offset: 1px;
+}
+
+.search-count {
+  color: #68776b;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.empty-message {
+  margin-top: 28px;
+  color: #68776b;
+}
+
+.sort-hint {
+  margin: 4px 0 0;
+  color: #68776b;
+  font-size: 13px;
+}
+
+.sort-button {
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.sort-button:hover {
+  color: #b77b25;
+  text-decoration: underline;
+}
